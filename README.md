@@ -22,9 +22,6 @@ All the work is structured and submitted via GitLab, following the official cour
 2. **2_morse_trainer**  
    Developed a Morse Code trainer using a button for input and LED for signaling.
 
-3. **3_simon_says**  
-   Built a memory-based game that mimics “Simon Says” logic using LEDs and buttons.
-
 4. **4_nim**  
    Implemented the classic Nim matchstick game between user and Arduino.
 
