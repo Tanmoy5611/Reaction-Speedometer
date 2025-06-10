@@ -12,7 +12,7 @@
 #include "../lib/interrupts/interrupts.h"
 
 #define LEVEL_COUNT 5
-#define TEST_COUNT 10
+#define TEST_COUNT 2
 
 #define LED_PORT PORTD
 #define LED_PIN PD6
@@ -68,7 +68,7 @@ int main(void) {
 
     printf("\n=== Reaction Speedometer Started ===\n");
 
-    for (int i = 0; i < LEVEL_COUNT; i++) {
+    for (int i = 2; i < LEVEL_COUNT; i++) {
         levels[i] = createLevel(i + 1);
         levelsPlayed++;
 
@@ -154,7 +154,7 @@ int main(void) {
 
     char ageStr[5];
     snprintf(ageStr, sizeof(ageStr), "%03dY", reactionAge);
-    writeStringAndWait(ageStr, 5000);
+    writeStringAndWait(ageStr, 30000);
 
     while (1); // End program
 }
