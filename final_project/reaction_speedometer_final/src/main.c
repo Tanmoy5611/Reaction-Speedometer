@@ -68,7 +68,7 @@ int main(void) {
 
     printf("\n=== Reaction Speedometer Started ===\n");
 
-    for (int i = 2; i < LEVEL_COUNT; i++) {
+    for (int i = 0; i < LEVEL_COUNT; i++) {
         levels[i] = createLevel(i + 1);
         levelsPlayed++;
 
