@@ -1,0 +1,66 @@
+# 🎵 Reaction Speedometer – Mozart Buzzer Version (AVR + PlatformIO)
+
+This project is a buzzer-based reaction simulation that plays a short Mozart melody on an Arduino UNO. The system uses button press timing as a random seed to add variation. Developed using **PlatformIO**, written in **C**, and runs on an **ATmega328P microcontroller**.
+
+
+## Features
+
+- Plays a short 4-note Mozart melody using a passive buzzer  
+- Waits for a button press to seed randomness  
+- Repeats the song 4 times with short pauses  
+
+
+## 🗂️ Project Structure
+
+├── include/
+│   ├── song.h        # 🎼 Declares song data and playSong()
+│   └── buzzer.h      # 🔔 Declares buzzer init and tone function
+├── lib/
+│   ├── song/         # (optional if used via include/)
+│   └── buzzer/
+├── src/
+│   ├── main.c        # 🚀 Main logic (init, seedRandom, loop)
+│   ├── song.c        # 🎶 Song data + playSong implementation
+│   └── buzzer.c      # 🔊 Buzzer tone generation
+├── platformio.ini    # ⚙️ Project config (board = uno, framework = arduino)
+└── README.md         # 📘 Project description and usage
+
+## 🔧 How It Works
+
+1. `initUSART()` — Initializes serial
+2. `initBuzzer()` — Prepares buzzer output pin  
+3. `seedRandom()` — Uses button press delay to generate a seed  
+4. `playSong()` — Plays the notes defined in `mozart[][]`
+
+## 🎼 Sample Melody
+
+The melody is defined in `song.c` like this:
+
+```c
+
+const uint16_t mozart[][2] = {
+  {440, 250},  // A4
+  {494, 250},  // B4
+  {523, 250},  // C5
+  {587, 250}   // D5
+};
+
+	•	440 = Frequency in Hz
+	•	250 = Duration in ms
+
+
+
+Usage Instructions
+	1.	Connect a passive buzzer to pin D8
+	2.	Connect a button to pin D2
+	3.	Open project in VSCode + PlatformIO
+	4.	Build and upload the firmware
+	5.	Press the button to start playing the melody
+
+
+## Dependencies
+
+No external libraries needed. Uses:
+	•	<avr/io.h>
+	•	<util/delay.h>
+	•	Standard AVR functions
