@@ -59,6 +59,9 @@ All the work is structured and submitted via GitLab, following the official cour
 10. **exercise4_6_1_arduino_synthesizer**  
     Built a basic synthesizer that plays tones based on potentiometer input and displays the frequency.
 
+11. **exercise4.6.2_wolfgang_arduino_mozard**
+   Programmed an Arduino to play a Mozart melody using buzzer output with random timing seeded by a push button.    
+
 ## Libraries Created
 1. **Button Library**  
    Provides easy setup and use of button interrupts with enableButtonInterrupt and enableAllButtonInterrupts functions.
@@ -74,9 +77,22 @@ All the work is structured and submitted via GitLab, following the official cour
 
 ## My Final Project — Reaction Speedometer
 For the final embedded systems project, I built a **Reaction Speedometer** game.
+The Reaction Speedometer is a multi-level embedded game developed using C and PlatformIO for Arduino Uno.
+It tests human reaction time across 7 challenging levels, incorporating visual, auditory, and cognitive distractions. 
+Players respond to randomized signals via buttons, and the system tracks and calculates precise reaction times using Timer1 with interrupt-based input.
+At the end, it estimates a “reaction age” based on the average response time. 
+Final results are displayed both on the 7-segment display (e.g., 042Y) and visually through a JavaFX app using serial communication.
+
 
 ### Main Features:
-- Level Selection: Five levels with increasing difficulty and distractions.
+•	7-Level Game Design: Includes dot position, letter recognition, LED flash, buzzer sound, and memory sequences.
+	•	Accurate Timing: Hardware-based stopwatch using Timer1 with microsecond precision.
+	•	Modular Architecture: Custom C libraries for buzzer, LED, timer, button, display, USART, and random seeding.
+	•	Interrupt-Driven Input: Pin Change Interrupts for real-time response tracking.
+	•	Reaction Age Estimation: Maps final average time to an age scale (18–80 years).
+	•	JavaFX Integration: Displays level-wise reaction time in a bar chart via serial input.
+
+- Level Selection: Seven levels with increasing difficulty and distractions.
 - Timer Measurement: Used hardware timers to accurately measure human reaction time.
 - Interrupt Handling: Buttons connected with external interrupts to start/stop reaction tests.
 - Display Output: 7-segment LED display shows test number, level, and final reaction time.
@@ -85,7 +101,41 @@ For the final embedded systems project, I built a **Reaction Speedometer** game.
 - Memory Handling: Used dynamic memory (malloc/free) to store and calculate averages.
 - Modular Code: Reused self-created libraries for buttons, display, buzzer, and USART.
 
----
+Technologies Used:
+	•	AVR C (PlatformIO)
+	•	Arduino Uno
+	•	JSerialComm (JavaFX BarChart)
+	•	Hardware: Buttons, 7-segment display, LEDs, buzzer
+
+This project demonstrates complete embedded system design — from hardware input handling to real-time feedback and external data visualization. 
+
+An Arduino Uno-based game that tests reaction speed using LED, buzzer, button input, and 7-segment display. Written in modular C with serial output to a JavaFX app for visual analysis.
+
+## Game Flow
+	•	7 levels, 10 tests per level
+	•	Visual, audio, and memory-based challenges
+	•	Reaction time shown after each test
+	•	Final reaction age shown on 7-segment (e.g., 042Y)
+	•	Data sent to JavaFX bar chart
+
+## Features
+	•	Timer1 for microsecond precision
+	•	Interrupt-based input (A1–A3)
+	•	Randomized signals
+	•	Modular C structure (lib/)
+	•	JavaFX visualization via serial
+
+## Components
+	•	Buttons: A1–A3
+	•	LEDs: D2–D4
+	•	Buzzer: D5
+	•	Display: Trainer 7-segment
+
+## Run Instructions
+	•	Open with PlatformIO
+	•	Flash to Arduino Uno
+	•	Use serial monitor (9600 baud)
+	•	Play → View results → See age estimation
 
 ## Skills and Knowledge Gained
 - Programming embedded C for AVR microcontrollers (Arduino).
